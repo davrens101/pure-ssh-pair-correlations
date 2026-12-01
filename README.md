@@ -24,7 +24,7 @@ Here $\beta$ is inverse temperature, $t$ is the bare hopping amplitude, $g$ coup
 | Canonical transfer (proved; Theorem 1) | Pure nearest-neighbor bond-SSH model with no on-site interaction, square tori of side $L_j\ge4$ with $L_j\to\infty$; $K,M>0$, real $t,g$, $\beta>0$, $\beta(\lvert t\rvert+g^2/K)\le2^{-10}$; fixed $\beta,t,g,K,M$ and fixed nonzero lattice displacement $r\in\mathbb Z^2$. Either fixed total $N_j$ with $N_j/L_j^2\to n\in(0,2)$, or exact spin balance $N_{j\uparrow}=N_{j\downarrow}$ with $N_{j\uparrow}/L_j^2\to a\in(0,1)$. | Limsup of the absolute equal-time canonical pair correlator at $r$ at most $Aq^{\lVert r\rVert_1}$, with $A=341/103$, $q=32/341$. Not a finite-volume canonical bound. |
 | Free endpoint (proved; Proposition 1) | Pure nearest-neighbor bond-SSH model with no on-site interaction, square tori; $g=\mu=0$, $t>0$; fixed staircase-ray displacement $r_m=(m,m-1)$, $m\ge1$; thermodynamic limit before $\beta t\to\infty$. | Exact limit $4/(\pi^4d_m^2)$ at $d_m=2m-1$. No common exponential bound follows from small $\beta g^2/K$ alone if $g=0$ and arbitrary $\beta t$ are allowed. A strict limiting violation of the theorem envelope occurs at $d_m=3$, hence at sufficiently large finite $\beta t,L$. |
 | Instantaneous sector comparison (proved; Proposition 2) | Four-site ring $C_4$ at total population $N=4$, instantaneous electronic operator $-(g^2/2K)\sum_bT_b^2$, where $T_b$ is bond hopping. | Minimum $-6g^2/K$ in the fully even sector and in its odd-containing complement, also within the spin-balanced subspace. Not a full phonon-Hamiltonian gap. |
-| Shift-method limitation (proved; Appendix E) | Adjacent bonds; fixed $g\ne0$, $K>0$, $\beta>0$ as $\Omega\downarrow0$. | Hopping commutator norm $2$ and free-thermal shift factor diverges. This rules out commuting local shifts and estimates based on that factor, not every unitary approach. |
+| Shift-method limitation (proved; Appendix E) | Adjacent bonds; fixed $g\ne0$, $K>0$, $\beta>0$ as $\Omega\downarrow0$. | The hopping commutator has norm $2$, so the local shifts do not commute. The free-thermal shift factor diverges and cannot serve as a frequency-uniform small parameter. These results do not rule out every unitary approach. |
 
 The complete hypotheses and formulas appear in Table 1 of the [manuscript](paper/main.pdf).
 
@@ -51,7 +51,7 @@ python -B replay/ed_check.py
 sha256sum -c MANIFEST.sha256
 ```
 
-Rebuild the manuscript with Tectonic. Reproducible builds use the pinned epoch `1795996800` (2026-11-30 00:00 UTC). The release PDF has 8 pages (152,387 bytes; SHA-256 `b0b7a24af602b95706782d617d98c101d65aba9464fb79868260c56279c0bd28`).
+Rebuild the manuscript with Tectonic 0.17.0. Reproducible builds use the pinned epoch `1795996800` (2026-11-30 00:00 UTC). The release PDF has 8 pages (152,670 bytes; SHA-256 `a30bf958c450fe2e26f271b7381199bfb5c348786cbb55f7e8209e0e40ce6b5f`).
 
 ```sh
 cd paper

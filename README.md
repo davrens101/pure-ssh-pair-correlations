@@ -10,21 +10,29 @@ Source repository: https://github.com/SuperMatics-Inc/pure-ssh-pair-correlations
 
 ## Plain-language summary
 
-Spinful electrons in this pure bond-SSH model hop on square tori, with one quantum oscillator on each nearest-neighbor bond and no on-site interaction. At positive temperature, if $\beta(|t|+g^2/K)\le2^{-10}$, the equal-time on-site singlet-pair correlation at distinct sites is bounded by $(341/103)(32/341)^d$, uniformly in torus size, chemical potential, and positive oscillator frequency. The canonical result is only a thermodynamic limsup at interior fixed-total density or exactly balanced spin density, not a finite-volume canonical bound. At $g=\mu=0$, $t>0$, the thermodynamic limit followed by zero temperature gives the exact staircase-ray value $4/(\pi^4d^2)$; this refutes a uniform-in-$\beta t$ exponential bound from small $\beta g^2/K$ alone but does not show pair order, locate a transition, or predict material behavior. The four-site result compares an instantaneous electronic operator, not a gap of the full finite-frequency phonon Hamiltonian; this preprint has not been peer reviewed.
+Spinful electrons in the pure bond-SSH model hop on a periodic square lattice, with one quantum oscillator on each nearest-neighbor bond and no on-site interaction. At sufficiently high temperature, the magnitude of the equal-time on-site singlet pair correlation has an exponential upper bound in distance, uniform in lattice size, chemical potential, and positive oscillator frequency. At fixed total or exactly balanced spin populations, the bound applies to a thermodynamic limsup at interior densities, not to individual finite lattices. At zero coupling and half filling with positive hopping, the correlation instead falls as an inverse square along a staircase ray when the infinite-lattice limit is taken before zero temperature; small bond coupling alone cannot guarantee exponential decay uniformly in inverse temperature times hopping.
 
 ![Exact exponential theorem envelope and algebraic free zero-temperature endpoint at odd graph distances](paper/figures/pair_bound.png)
 
 ### Results at a glance
 
+Here $\beta$ is inverse temperature, $t$ is the bare hopping amplitude, $g$ couples hopping to bond displacement, $K$ is the spring constant, $M$ is the oscillator mass, and $\mu$ is the chemical potential. The on-site singlet pair field is $\Delta_x$ and $d_L(x,y)$ is graph distance on the square torus of side $L$.
+
 | Result | Conditions | Finding and limitation |
-|---|---|---|
-| Thermal decay (proved; Theorem 1) | Square tori with $L\ge4$; $K,M>0$, $\Omega=\sqrt{K/M}>0$; real $t,g,\mu$; $\beta>0$ and $\beta(|t|+g^2/K)\le2^{-10}$. | For distinct sites, $|\langle\Delta_x^\dagger\Delta_y\rangle|\le Aq^d$, with $A=341/103$, $q=32/341$; uniform in $L,\mu,\Omega$. The absolute row sum including the diagonal is at most $24718511/9834543<3$. |
-| Canonical transfer (proved; Theorem 1) | Square tori with $L_j\to\infty$, $K,M>0$, real $t,g$, $\beta>0$, $\beta(|t|+g^2/K)\le2^{-10}$; fixed nonzero $r$ and fixed $\beta,t,g,K,M$; either $N_j/L_j^2\to n\in(0,2)$ or $N_{j\uparrow}=N_{j\downarrow}$ with $N_{j\uparrow}/L_j^2\to a\in(0,1)$. | Limsup at most $Aq^{\|r\|_1}$. This is not a finite-volume canonical estimate. |
-| Free endpoint (proved; Proposition 1) | $g=\mu=0$, $t>0$; fixed staircase ray $r_m=(m,m-1)$, $m\ge1$; thermodynamic limit before $\beta t\to\infty$. | Exact limit $4/(\pi^4d_m^2)$ at $d_m=2m-1$. A strict limiting violation of the theorem envelope occurs at $d_m=3$, hence at sufficiently large finite $\beta t,L$. |
-| Instantaneous sector comparison (proved; Proposition 2) | $C_4$, $N=4$, instantaneous operator $-(g^2/2K)\sum_bT_b^2$. | Minimum $-6g^2/K$ in fully even and odd-containing sectors, also spin-balanced; not a full phonon-Hamiltonian gap. |
+| :-- | :-- | :-- |
+| Thermal decay (proved; Theorem 1) | Pure nearest-neighbor bond-SSH model with no on-site interaction, square torus of side $L\ge4$; $K,M>0$, $\Omega=\sqrt{K/M}>0$; real $t,g,\mu$; $\beta>0$ and $\beta(\lvert t\rvert+g^2/K)\le2^{-10}$. | For distinct sites, $\lvert\langle\Delta_x^\dagger\Delta_y\rangle\rvert\le Aq^{d_L(x,y)}$, with $A=341/103$, $q=32/341$; uniform in $L,\mu,\Omega$. The absolute equal-time row sum including the diagonal is at most $24718511/9834543<3$. |
+| Canonical transfer (proved; Theorem 1) | Pure nearest-neighbor bond-SSH model with no on-site interaction, square tori of side $L_j\ge4$ with $L_j\to\infty$; $K,M>0$, real $t,g$, $\beta>0$, $\beta(\lvert t\rvert+g^2/K)\le2^{-10}$; fixed $\beta,t,g,K,M$ and fixed nonzero lattice displacement $r\in\mathbb Z^2$. Either fixed total $N_j$ with $N_j/L_j^2\to n\in(0,2)$, or exact spin balance $N_{j\uparrow}=N_{j\downarrow}$ with $N_{j\uparrow}/L_j^2\to a\in(0,1)$. | Limsup of the absolute equal-time canonical pair correlator at $r$ at most $Aq^{\lVert r\rVert_1}$, with $A=341/103$, $q=32/341$. Not a finite-volume canonical bound. |
+| Free endpoint (proved; Proposition 1) | Pure nearest-neighbor bond-SSH model with no on-site interaction, square tori; $g=\mu=0$, $t>0$; fixed staircase-ray displacement $r_m=(m,m-1)$, $m\ge1$; thermodynamic limit before $\beta t\to\infty$. | Exact limit $4/(\pi^4d_m^2)$ at $d_m=2m-1$. No common exponential bound follows from small $\beta g^2/K$ alone if $g=0$ and arbitrary $\beta t$ are allowed. A strict limiting violation of the theorem envelope occurs at $d_m=3$, hence at sufficiently large finite $\beta t,L$. |
+| Instantaneous sector comparison (proved; Proposition 2) | Four-site ring $C_4$ at total population $N=4$, instantaneous electronic operator $-(g^2/2K)\sum_bT_b^2$, where $T_b$ is bond hopping. | Minimum $-6g^2/K$ in the fully even sector and in its odd-containing complement, also within the spin-balanced subspace. Not a full phonon-Hamiltonian gap. |
 | Shift-method limitation (proved; Appendix E) | Adjacent bonds; fixed $g\ne0$, $K>0$, $\beta>0$ as $\Omega\downarrow0$. | Hopping commutator norm $2$ and free-thermal shift factor diverges. This rules out commuting local shifts and estimates based on that factor, not every unitary approach. |
 
-The complete hypotheses and formulas appear in Table~1 of the manuscript.
+The complete hypotheses and formulas appear in Table 1 of the [manuscript](paper/main.pdf).
+
+## Scope and evidence
+
+With no on-site interaction, the spinful bond-SSH model on square tori of side at least four has exponentially decaying equal-time on-site singlet pair correlations if `beta (|t| + g^2/K) <= 2^-10`. The bound at distance `d >= 1` is `(341/103)(32/341)^d`, uniformly in torus size, chemical potential, and positive oscillator frequency. It transfers to thermodynamic canonical sequences with interior total or balanced spin densities. The prior [attractive-Hubbard SSH bound](https://doi.org/10.5281/zenodo.24406987) assumes a positive on-site penalty and does not cover the pure model with nonzero hopping.
+
+In the free half-filled model, after taking the thermodynamic limit and then the zero-temperature limit, the pair correlator instead equals `4/(pi^4 d^2)` along a staircase ray. Thus small bond coupling alone does not give exponential decay uniform in `beta t`. A separate finite-ring computation excludes a positive even-to-odd sector gap in the specified instantaneous electronic operator. The paper bounds a selected field under stated conditions; it does not locate a transition temperature or establish anything about a material. This preprint has not been peer reviewed.
 
 ## Contents and replay
 
@@ -43,10 +51,11 @@ python -B replay/ed_check.py
 sha256sum -c MANIFEST.sha256
 ```
 
-Rebuild the manuscript with Tectonic. Reproducible builds use the pinned epoch `1795996800` (2026-11-30 00:00 UTC); the reviewed release artifact has 7 pages (143,724 bytes; SHA-256 `a85071268c00e34ce2d83d0a65ed2cd48affe5b88375f77c9dd4403b53e28831`).
+Rebuild the manuscript with Tectonic. Reproducible builds use the pinned epoch `1795996800` (2026-11-30 00:00 UTC). The release PDF has 8 pages (152,387 bytes; SHA-256 `b0b7a24af602b95706782d617d98c101d65aba9464fb79868260c56279c0bd28`).
 
 ```sh
 cd paper
+mkdir -p ../build
 SOURCE_DATE_EPOCH=1795996800 tectonic -X compile main.tex --keep-logs --outdir ../build
 cp ../build/main.pdf main.pdf
 ```

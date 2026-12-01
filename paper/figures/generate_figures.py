@@ -22,8 +22,8 @@ LIGHT = "#E8EEF3"
 def draw_model() -> None:
     fig, ax = plt.subplots(figsize=(7.2, 3.8))
     ax.set_aspect("equal")
-    ax.set_xlim(-0.65, 3.05)
-    ax.set_ylim(-0.55, 2.55)
+    ax.set_xlim(-0.35, 4.05)
+    ax.set_ylim(-0.25, 2.90)
     ax.axis("off")
 
     sites = [(x, y) for x in range(3) for y in range(3)]
@@ -42,7 +42,6 @@ def draw_model() -> None:
             ax.plot([cx - 0.19, cx - 0.09, cx - 0.03, cx + 0.03, cx + 0.09, cx + 0.19],
                     [cy, cy + 0.10, cy - 0.10, cy + 0.10, cy - 0.10, cy],
                     color=ORANGE, lw=1.45, zorder=3)
-        
     for x in range(3):
         for y in range(2):
             cx, cy = x + 0.12, y + 0.5
@@ -54,14 +53,15 @@ def draw_model() -> None:
         ax.add_patch(Circle((x, y), 0.105, facecolor=BLUE, edgecolor="white", lw=1.0, zorder=4))
         ax.text(x, y, "e", ha="center", va="center", color="white", fontsize=8, weight="bold", zorder=5)
 
-    ax.text(2.35, 1.88, "electron sites", color=BLUE, fontsize=10, va="center")
-    ax.add_patch(Circle((2.48, 1.53), 0.055, facecolor=ORANGE, edgecolor="none"))
-    ax.text(2.60, 1.53, "bond oscillators", color=DARK, fontsize=10, va="center")
-    ax.annotate("hopping changes\nwith bond displacement", xy=(1.0, 0.12), xytext=(1.80, -0.22),
+    ax.text(2.45, 1.88, "electron sites", color=BLUE, fontsize=10, va="center")
+    ax.text(2.45, 1.53, "bond oscillators", color=ORANGE, fontsize=10, va="center")
+    ax.annotate("hopping changes\nwith bond displacement", xy=(2.22, 0.53), xytext=(2.45, 0.48),
                 arrowprops={"arrowstyle": "->", "color": DARK, "lw": 1.0},
-                color=DARK, fontsize=9, ha="center", va="top")
-    ax.text(0.0, 2.35, "One independent quantum oscillator on each nearest-neighbor bond",
-            color=DARK, fontsize=10, ha="left", va="center")
+                color=DARK, fontsize=9, ha="left", va="center")
+    ax.text(0.0, 2.62, "Local view of the periodic square lattice",
+            color=DARK, fontsize=11, weight="bold", va="center")
+    ax.text(0.0, 2.35, "One quantum oscillator on each nearest-neighbor bond",
+            color=DARK, fontsize=10, va="center")
     fig.tight_layout(pad=0.35)
     fig.savefig(OUT / "model_schematic.pdf", bbox_inches="tight")
     fig.savefig(OUT / "model_schematic.png", dpi=160, bbox_inches="tight")

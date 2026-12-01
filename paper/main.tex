@@ -1,10 +1,10 @@
 \documentclass[11pt]{article}
 \usepackage[hmargin=1in,vmargin=0.9in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage[hidelinks,pdfusetitle]{hyperref}
 \usepackage{microtype}
 \usepackage{graphicx,booktabs,tabularx,array}
 \usepackage{float}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \DeclareMathOperator{\Tr}{Tr}
@@ -22,31 +22,33 @@ Source repository: \expandafter\url\expandafter{\REPOURL}
 \maketitle
 
 \begin{abstract}
-We prove exponential decay for the equal-time on-site singlet pair field of the pure spinful bond-SSH model on square tori. If $\beta(|t|+g^2/K)\le 2^{-10}$, the correlation at graph distance $d\ge1$ is bounded by $(341/103)(32/341)^d$, uniformly in the chemical potential, torus size, and positive oscillator frequency. The same estimate holds in thermodynamic canonical sequences at interior total or spin-balanced fillings. In contrast, at zero electron--phonon coupling and half filling, the zero-temperature correlation along a staircase ray equals $4/(\pi^4d^2)$. Thus a bound uniform in $\beta t$ cannot follow from small $\beta g^2/K$ alone. These results concern a specified field in a mathematical lattice model, not a universal transition bound.
+We prove exponential decay for the absolute equal-time on-site singlet pair correlation in the pure spinful bond-SSH model on square tori. Let $\beta$ be inverse temperature, $t$ the bare hopping amplitude, $g$ the coupling of hopping to bond displacement, and $K$ the spring constant. If $\beta(\lvert t\rvert+g^2/K)\le 2^{-10}$, the bound at graph distance $d\ge1$ is $(341/103)(32/341)^d$, uniformly in the chemical potential, torus size, and positive oscillator frequency. The same estimate bounds the thermodynamic limsup of the absolute canonical correlator at a fixed nonzero displacement for interior total fillings or exactly spin-balanced interior fillings. With no electron-phonon coupling and at half filling with positive bare hopping, taking the thermodynamic limit before zero temperature gives an exact staircase-ray correlation of $4/(\pi^4d^2)$. Thus a bound uniform in $\beta t$ cannot follow from small $\beta g^2/K$ alone. These results concern a specified field in a mathematical lattice model, not a universal transition bound.
 \end{abstract}
 
 \section{Overview}
-\paragraph{Scope.} This paper studies equal-time on-site singlet pair correlations in a mathematical model of spinful electrons coupled to quantum bond oscillators. It proves exponential decay in a specified high-temperature regime and gives a distinct algebraic endpoint when the electron--phonon coupling is zero at zero temperature. The endpoint rules out uniformity under a coupling-only condition; it does not establish pair order, locate a transition, or predict material behavior.
+\paragraph{Scope.} This paper studies equal-time on-site singlet pair correlations in a mathematical model of spinful electrons coupled to quantum bond oscillators. It proves exponential decay in a specified high-temperature regime and gives a distinct algebraic endpoint when the electron-phonon coupling is zero at zero temperature. The endpoint rules out uniformity under a coupling-only condition; it does not establish pair order, locate a transition, or predict material behavior.
 \paragraph{Organisation.} The model and exact statements come first. Table~\ref{tab:results} gathers their conditions and limits; Figures~\ref{fig:model} and \ref{fig:pair-bound} give a schematic and an exact-formula comparison. Appendix sections contain the detailed cluster, canonical-transfer, free-endpoint, and finite-sector arguments. The finite replay checks selected arithmetic identities, not the analytic proofs.
 
 \section{Model and statements}
-Let $\Lambda_L=(\mathbb Z/L\mathbb Z)^2$ with $L\ge4$, nearest-neighbor bonds $b=\{x,y\}$, and graph distance $d_L$. Define
+Let $\Lambda_L=(\mathbb Z/L\mathbb Z)^2$ be the square torus of side $L\ge4$, with nearest-neighbor bonds $b=\{x,y\}$ and graph distance $d_L(x,y)$. For spin $\sigma$, $c_{x\sigma}$ annihilates a fermion at site $x$ and $c_{x\sigma}^\dagger$ creates one. The spin population $N_\sigma=\sum_x c_{x\sigma}^\dagger c_{x\sigma}$ counts the fermions of spin $\sigma$. Define the bond hopping operator $T_b$ and the on-site singlet pair annihilation operator $\Delta_x$ by
 \[
 T_b=\sum_{\sigma\in\{\uparrow,\downarrow\}}
  (c_{x\sigma}^\dagger c_{y\sigma}+c_{y\sigma}^\dagger c_{x\sigma}),\qquad
 \Delta_x=c_{x\downarrow}c_{x\uparrow}.
 \]
-With $N=N_\uparrow+N_\downarrow$, one independent oscillator per bond, $K,M>0$, $\Omega=\sqrt{K/M}$, and $t,g,\mu\in\mathbb R$, the Hamiltonian is
+Each bond has an independent oscillator with displacement $X_b$, conjugate momentum $P_b$, spring constant $K>0$, mass $M>0$, and frequency $\Omega=\sqrt{K/M}$. Let $N=N_\uparrow+N_\downarrow$ and let the bare hopping $t$, coupling $g$, and chemical potential $\mu$ be real. The Hamiltonian is
 \[
 H=\sum_b\left[(-t+gX_b)T_b+\frac{P_b^2}{2M}+\frac K2 X_b^2\right]-\mu N.
 \]
 The model has no on-site interaction. The attractive-Hubbard bond-SSH estimate of Ref.~\cite{rensssh} involves a positive odd-site penalty $U_{\rm eff}$ and the parameter $\beta t^2/U_{\rm eff}$. The estimate does not cover the pure model with nonzero hopping. Here an expansion about the phonon Hamiltonian and $-\mu N$ requires no on-site gap and controls hopping directly by $\beta|t|$.
 \begin{figure}[H]
 \centering
-\includegraphics[width=.52\linewidth]{figures/model_schematic.pdf}
-\caption{Schematic of the pure bond-SSH model: nearest-neighbor hopping is modulated by a quantum oscillator on each bond, while the pair field is on-site. Source: model definitions in \texttt{paper/main.tex}.}
+\includegraphics[width=.57\linewidth]{figures/model_schematic.pdf}
+\caption{Local view of the square torus; the periodic wraparound bonds are not shown. A quantum oscillator on each nearest-neighbor bond modulates hopping, while the pair field is on-site. Source: model definitions in \texttt{paper/main.tex}.}
 \label{fig:model}
 \end{figure}
+
+At inverse temperature $\beta>0$, $\langle\cdot\rangle_{L,\beta,\mu}$ and unmarked brackets denote the grand-canonical Gibbs expectation for $H$. The canonical expectation $\langle\cdot\rangle^{\rm can}_{L_j}$ uses the same inverse temperature but drops $-\mu N$ and restricts the trace to the specified total population $N_j$ or spin populations $N_{j\sigma}$. For a fixed displacement $r$ on the infinite lattice, $\lVert r\rVert_1$ is its lattice distance from the origin.
 
 \begin{theorem}[Grand-canonical and canonical decay]\label{thm:clust}
 Suppose $\beta>0$ and $\beta(|t|+g^2/K)\le2^{-10}$. For $x\ne y$,
@@ -62,46 +64,14 @@ The absolute equal-time row sum $\sup_x\sum_y|\langle\Delta_x^\dagger\Delta_y\ra
 for any sequence with $N_j/L_j^2\to n\in(0,2)$, or with $N_{j\uparrow}=N_{j\downarrow}$ and $N_{j\uparrow}/L_j^2\to a\in(0,1)$, at fixed $\beta,t,g,K,M$.
 \end{theorem}
 
+\paragraph{Proof sketch.} The two pair operators must belong to one connected set of used bonds. Each bond contributes a small factor that is uniform in the oscillator frequency, and connecting the sites requires at least their graph distance in bonds. Summing over all such sets gives the exponential bound (Appendix~\ref{app:edges}). To transfer it to a fixed population, a real source couples to the displaced pair field. At an interior density a supporting chemical potential makes the single-sector pressure deficit vanish in the thermodynamic limit; convexity and the source estimate then bound the canonical limsup (Appendix~\ref{app:canonical}).
 
 \section{Results and obstructions}
-\begin{proposition}[Free zero-temperature endpoint]\label{prop:free}
-At $g=\mu=0$ and $t>0$, for $r_m=(m,m-1)$, $m\ge1$, and $d_m=2m-1$,
-\[
- \lim_{\beta t\to\infty}\lim_{L\to\infty}\langle\Delta_0^\dagger\Delta_{r_m}\rangle
- =\frac{4}{\pi^4d_m^2}.
-\]
-No common $A>0$ and $q\in(0,1)$ bound the pair correlator by $Aq^{d_L}$ under a hypothesis on small $\beta g^2/K$ alone that includes $g=0$ and allows arbitrary $\beta t$.
-\end{proposition}
+At zero coupling and half filling, the exact staircase-ray correlation decays as an inverse square after taking the thermodynamic limit and then zero temperature. It therefore rules out an exponential bound uniform in inverse temperature times hopping under a coupling-only condition (Appendix~\ref{app:free}).
 
-\begin{proposition}[Instantaneous parity-sector obstruction]
-On the four-site ring $C_4$ at $N=4$, the instantaneous electronic operator $-(g^2/2K)\sum_b T_b^2$ has the same minimum energy, $-6g^2/K$, in the fully even sector and in its odd-containing complement. This holds also in the spin-balanced subspace.
-\end{proposition}
+On the four-site ring $C_4$ with four particles, the instantaneous electronic operator has the same minimum in the fully even sector (no singly occupied sites) and its odd-containing complement. This equality also holds at spin balance and does not compare sectors of the full finite-frequency Hamiltonian (Appendix~\ref{app:parity}).
 
 The main guarantees and their limitations are collected in Table~\ref{tab:results}. Figure~\ref{fig:model} sketches the bond-oscillator model. Figure~\ref{fig:pair-bound} plots the theorem envelope $Aq^d$ at integer graph distances $d\ge1$ and the exact free endpoint $4/(\pi^4d_m^2)$ at odd distances $d_m=2m-1$ along $r_m=(m,m-1)$. These curves describe different parameter regimes: the zero-temperature endpoint does not satisfy the theorem's smallness condition. The plotted endpoint values are exact limits, not simulations.
-
-\begin{table}[H]
-\centering\small
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}X@{}}
-\toprule
-Result and status & Conditions & Guarantee and scope \\
-\midrule
-Thermal decay\newline\emph{proved; Theorem~\ref{thm:clust}} & $L\ge4$, $K,M>0$, $\Omega=\sqrt{K/M}>0$, real $t,g,\mu$, $\beta>0$, and $\beta(|t|+g^2/K)\le2^{-10}$. & For $x\ne y$, $|\langle\Delta_x^\dagger\Delta_y\rangle|\le Aq^{d_L(x,y)}$, with $A=341/103$ and $q=32/341$, uniformly in $L,\mu,\Omega$. The absolute equal-time row sum, including the diagonal, is at most $24718511/9834543<3$. \\
-Canonical transfer\newline\emph{proved; Theorem~\ref{thm:clust}} & $K,M>0$, real $t,g$, $\beta>0$, $\beta(|t|+g^2/K)\le2^{-10}$; fixed nonzero $r\in\mathbb Z^2$; $L_j\to\infty$ at fixed $\beta,t,g,K,M$. & The canonical limsup is at most $Aq^{\|r\|_1}$ for fixed-total sequences with $N_j/L_j^2\to n\in(0,2)$, or exactly spin-balanced sequences with $N_{j\uparrow}=N_{j\downarrow}$ and $N_{j\uparrow}/L_j^2\to a\in(0,1)$. This is not a finite-volume canonical bound. \\
-Free endpoint\newline\emph{proved; Proposition~\ref{prop:free}} & $g=\mu=0$, $t>0$, fixed $r_m=(m,m-1)$, $m\ge1$; take $L\to\infty$ before $\beta t\to\infty$, and $d_m=2m-1$. & The limit is exactly $4/(\pi^4d_m^2)$. Thus no common exponential envelope follows from small $\beta g^2/K$ alone on a domain including $g=0$ and arbitrary $\beta t$; for the theorem's $A,q$, the strict limiting violation already occurs at $d_m=3$ and hence at sufficiently large finite $\beta t,L$. \\
-Finite-sector obstruction\newline\emph{proved; Proposition 2} & The instantaneous electronic operator $-(g^2/2K)\sum_bT_b^2$ on $C_4$ at $N=4$. & Its minimum is $-6g^2/K$ in both the fully even sector and the odd-containing complement, also in the spin-balanced subspace. This is not a gap statement for the full finite-frequency phonon Hamiltonian. \\
-Shift-method limitation\newline\emph{proved; Appendix~\ref{app:commutator}} & Adjacent bonds; fixed $g\ne0$, $K>0$, $\beta>0$ as $\Omega\downarrow0$. & Adjacent hopping terms have commutator norm $2$, and the free-thermal shift factor $[g^2\coth(\beta\Omega/2)/(2K\Omega)]^{1/2}$ diverges. This rules out commuting local shifts and estimates based on that factor, not every unitary approach. \\
-\bottomrule
-\end{tabularx}
-\caption{Exact claims and their hypotheses. The canonical statement is a thermodynamic limsup; the finite-sector operator is instantaneous, not the full phonon Hamiltonian.}
-\label{tab:results}
-\end{table}
-
-
-
-\section{Interpretation and limitations}
-
-Adjacent bond shifts cannot be treated as commuting local displacements. For bonds $b=\{x,y\}$ and $b'=\{y,z\}$, their hopping-term commutator moves an electron between the nonshared endpoints and has norm two; its CAR calculation is in Appendix~\ref{app:commutator}. In the bond shift generator $-i(g/K)\sum_b P_b T_b$, this commutator produces cross-bond terms; the free thermal root-mean-square factor $(|g|/K)\sqrt{\langle P_b^2\rangle}$ equals $[g^2\coth(\beta\Omega/2)/(2K\Omega)]^{1/2}$ and grows without bound as $\Omega\downarrow0$ at fixed $g\ne0,K,\beta$. This rules out a commuting-displacement reduction and a small-parameter estimate based on that factor, not every possible unitary approach.
 \begin{figure}[H]
 \centering
 \includegraphics[width=.60\linewidth]{figures/pair_bound.pdf}
@@ -109,8 +79,30 @@ Adjacent bond shifts cannot be treated as commuting local displacements. For bon
 \label{fig:pair-bound}
 \end{figure}
 
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.41\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result and status & Conditions & Guarantee and scope \\
+\midrule
+Thermal decay\newline\emph{proved; Theorem~\ref{thm:clust}} & Pure nearest-neighbor bond-SSH model with no on-site interaction, square torus of side $L\ge4$; $K,M>0$, real $t,g,\mu$, $\beta>0$, and $\beta(\lvert t\rvert+g^2/K)\le2^{-10}$. & For $x\ne y$, $\lvert\langle\Delta_x^\dagger\Delta_y\rangle\rvert\le Aq^{d_L(x,y)}$, with $A=341/103$ and $q=32/341$, uniformly in $L,\mu,\Omega=\sqrt{K/M}>0$. The absolute equal-time row sum including the diagonal is at most $24718511/9834543<3$. \\
+Canonical transfer\newline\emph{proved; Theorem~\ref{thm:clust}} & Pure nearest-neighbor bond-SSH with no on-site interaction on square tori, $L_j\ge4$ and $L_j\to\infty$. Fixed $\beta,t,g,K,M$ with $K,M>0$, real $t,g$, $\beta>0$, $\beta(\lvert t\rvert+g^2/K)\le2^{-10}$; fixed nonzero $r\in\mathbb Z^2$. Either fixed total $N_j$ with $N_j/L_j^2\to n\in(0,2)$ or exact spin balance $N_{j\uparrow}=N_{j\downarrow}$ with $N_{j\uparrow}/L_j^2\to a\in(0,1)$. & The limsup of the absolute equal-time canonical pair correlator at $r$ is at most $Aq^{\lVert r\rVert_1}$ with $A=341/103$ and $q=32/341$. This is not a finite-volume canonical bound. \\
+Free endpoint\newline\emph{proved; Proposition~\ref{prop:free}} & Pure nearest-neighbor bond-SSH model with no on-site interaction, square tori; $g=\mu=0$, $t>0$, fixed $r_m=(m,m-1)$, $m\ge1$; take $L\to\infty$ before $\beta t\to\infty$, and $d_m=2m-1$. & The limit is exactly $4/(\pi^4d_m^2)$. Thus no common exponential envelope follows from small $\beta g^2/K$ alone on a domain including $g=0$ and arbitrary $\beta t$; for the theorem's $A,q$, the strict limiting violation already occurs at $d_m=3$ and hence at sufficiently large finite $\beta t,L$. \\
+Finite-sector obstruction\newline\emph{proved; Proposition 2} & The instantaneous electronic operator $-(g^2/2K)\sum_bT_b^2$ on the four-site ring $C_4$ at $N=4$. & Its minimum is $-6g^2/K$ in both the fully even sector and the odd-containing complement, also in the spin-balanced subspace. This is not a gap statement for the full finite-frequency phonon Hamiltonian. \\
+Shift-method limitation\newline\emph{proved; Appendix~\ref{app:commutator}} & Adjacent bonds; fixed $g\ne0$, $K>0$, $\beta>0$ as $\Omega\downarrow0$. & Adjacent hopping terms have commutator norm $2$, and the free-thermal shift factor $[g^2\coth(\beta\Omega/2)/(2K\Omega)]^{1/2}$ diverges. This rules out commuting local shifts and estimates based on that factor, not every unitary approach. \\
+\bottomrule
+\end{tabularx}
+\caption{Exact claims and their hypotheses. The canonical statement is a thermodynamic limsup; the finite-sector operator is instantaneous, not the full phonon Hamiltonian.}
+\label{tab:results}
+\end{table}
+
+\section{Interpretation and limitations}
+
+Adjacent bond shifts cannot be treated as commuting local displacements. Neighboring hopping terms do not commute, and the free thermal root-mean-square shift factor diverges as the oscillator frequency tends to zero at fixed nonzero coupling, spring constant, and inverse temperature (Appendix~\ref{app:commutator}). This rules out a commuting-displacement reduction and estimates based on that factor, not every unitary approach.
+
 \section{Scope and data availability}
-The estimates concern equal-time correlations of the on-site singlet field in the stated model and parameter region. They neither locate a Berezinskii--Kosterlitz--Thouless transition nor exclude algebraic order outside that region. The free endpoint obstructs a uniform exponential estimate; it is not evidence for pair order. These are mathematical results, not material predictions or measurements.
+The estimates concern equal-time correlations of the on-site singlet field in the stated model and parameter region. They neither locate a Berezinskii-Kosterlitz-Thouless transition nor exclude algebraic order outside that region. The free endpoint obstructs a uniform exponential estimate; it is not evidence for pair order. These are mathematical results, not material predictions or measurements.
 
 The finite replay (\texttt{replay/replay.py}; DOI \expandafter\href\expandafter{\SUPPLINK}{\SUPPDOI}) uses exact integers, rationals, and outward intervals for selected finite identities and constants. The floating-point oscillator-cutoff diagonalizations in \texttt{replay/ed\_check.py} are separate sanity checks. Neither script formalizes the analytic cluster expansion or the canonical thermodynamic argument.
 
@@ -118,10 +110,9 @@ This work was supported by SuperMatics Inc., which employs the author and provid
 
 AI agents generated the proofs, code and drafts under D. Rens' direction, and separate AI agents performed the independent reviews. This preprint has not been peer reviewed.
 
-\clearpage
 \appendix
-\section{Edge activities and the pair field}
-Write $H_0=H_{\rm ph}-\mu N$. For a nonzero displacement $r$ modulo the torus, perturb by $-\xi\sum_xY_x(\theta)$, where
+\section{Edge activities and the pair field}\label{app:edges}
+Write $H_0=H_{\rm ph}-\mu N$, where $H_{\rm ph}$ is the sum of the free bond oscillator Hamiltonians. For a nonzero displacement $r$ modulo the torus, perturb by $-\xi\sum_xY_x(\theta)$, where
 \[
 Y_x(\theta)= e^{i\theta}\Delta_x^\dagger\Delta_{x+r}
             +e^{-i\theta}\Delta_{x+r}^\dagger\Delta_x .
@@ -156,7 +147,7 @@ On a graph of maximum degree $D$, there are at most $D^{2k}$ connected $k$-edge 
 \]
 In the first inequality each polymer containing $x$ uses the deletion estimate on the proper remaining subgraph; in the second, each single-site inverse ratio is bounded by $(1-b/e)^{-1}<e$ and the ratios telescope. In particular the partition functions do not vanish. At $\xi=0$, using $D=4$ gives $z=q$ and $b=32/103$. A marked component has $|E|\ge d_L(x,y)$, so its sum is bounded by $3\sum_{k\ge d_L(x,y)}q^k=Aq^{d_L(x,y)}$. The diagonal term is at most one and each positive distance shell has at most $4d$ sites. The row sum is bounded by $1+4Aq/(1-q)^2$ as stated.
 
-\section{Source estimate and canonical transfer}
+\section{Source estimate and canonical transfer}\label{app:canonical}
 Including the labeled source edges gives $D\le6$ and hence $b_{\rm src}=216/269<1$. The single-site ratios define the branch of the analytic log-partition density $p_L(\xi)=L^{-2}\log Z_L(\xi)$ real at $\xi=0$. Telescoping their logarithms and subtracting at zero gives
 \[
  |p_L(\xi)-p_L(0)|\le-2\log(1-b_{\rm src}/e)<2\qquad (|\xi|<\xi_0).
@@ -167,12 +158,20 @@ Cauchy's estimate and translation invariance yield, for $0\le\xi\le\xi_0/2$,
  p_L'(0)&=2\beta\operatorname{Re}(e^{i\theta}\langle\Delta_0^\dagger\Delta_r\rangle_{L,\beta,\mu}).
 \end{align*}
 
-The real-source Legendre transfer of Ref.~\cite{rensssh} uses no atomic gap in its boundary step. Specifically, $2|gX_b|\le KX_b^2/4+4g^2/K$ and $\|T_b\|=2$ bound the omitted hopping across blocks by shifting the independent boundary spring constants to $K/2$ and $2K$, plus additive constants. The min--max principle gives two-sided errors in $\log Z$ proportional to the number of boundary bonds at fixed parameters, including in each number sector. The free oscillator normalizations factor in every sector. Tiling by open squares then gives the thermodynamic concave canonical log-partition density, with grand-canonical limit its Legendre supremum. The same argument with two conserved particle numbers gives joint concavity; spin exchange at a balanced density permits a symmetric supporting slope by averaging the two spin-swapped slopes. Thus an interior total or balanced density has a finite supporting chemical potential $\mu$ for which
+The real-source Legendre transfer of Ref.~\cite{rensssh} uses no atomic gap in its boundary step. Specifically, $2|gX_b|\le KX_b^2/4+4g^2/K$ and $\|T_b\|=2$ bound the omitted hopping across blocks by shifting the independent boundary spring constants to $K/2$ and $2K$, plus additive constants. The min-max principle gives two-sided errors in $\log Z$ proportional to the number of boundary bonds at fixed parameters, including in each number sector. The free oscillator normalizations factor in every sector. Tiling by open squares then gives the thermodynamic concave canonical log-partition density, with grand-canonical limit its Legendre supremum. The same argument with two conserved particle numbers gives joint concavity; spin exchange at a balanced density permits a symmetric supporting slope by averaging the two spin-swapped slopes. Thus an interior total or balanced density has a finite supporting chemical potential $\mu$ for which
 \[
  \delta_j=L_j^{-2}\bigl(\log Z_{L_j}(0;\mu)-\log Z_{L_j,N_j}^{\rm can}(0)-\beta\mu N_j\bigr)\to0.
 \]
 Here the source-free canonical trace omits the chemical-potential term and, in the balanced case, fixes both spin numbers. For real source, the grand-canonical trace dominates the single sector with its fugacity, and the finite-volume canonical log-partition density is convex in $\xi$. Its derivative at zero is therefore bounded by $(p_{L_j}(\xi)-p_{L_j}(0)+\delta_j)/\xi$ for positive $\xi$. This derivative is $2\beta\operatorname{Re}(e^{i\theta}\langle\Delta_0^\dagger\Delta_r\rangle^{\rm can}_{L_j})$. First let $j\to\infty$ at fixed $\xi$ and then let $\xi\downarrow0$. The bound holds for every fixed $\theta$; applying it to the phase of a subsequential limit of the bounded complex correlators proves the modulus bound in Theorem~\ref{thm:clust}.
 \section{Proof of the free zero-temperature endpoint}\label{app:free}
+\begin{proposition}[Free zero-temperature endpoint]\label{prop:free}
+At $g=\mu=0$ and $t>0$, for $r_m=(m,m-1)$, $m\ge1$, and $d_m=2m-1$,
+\[
+ \lim_{\beta t\to\infty}\lim_{L\to\infty}\langle\Delta_0^\dagger\Delta_{r_m}\rangle
+ =\frac{4}{\pi^4d_m^2}.
+\]
+No common $A>0$ and $q\in(0,1)$ bound the pair correlator by $Aq^{d_L}$ under a hypothesis on small $\beta g^2/K$ alone that includes $g=0$ and allows arbitrary $\beta t$.
+\end{proposition}
 \begin{proof}
 The oscillator factors cancel, and the independent free spin species give $\langle\Delta_0^\dagger\Delta_r\rangle=G_{L,\beta}(r)^2$, where $G_{L,\beta}$ is the Fourier coefficient of the occupation function $(1+e^{\beta\varepsilon(k)})^{-1}$, $\varepsilon(k)=-2t(\cos k_x+\cos k_y)$. Riemann-sum convergence at fixed temperature and dominated convergence as $\beta t\to\infty$ give the coefficient of the filled region. In $u=(k_x+k_y)/2$, $v=(k_x-k_y)/2$, it is the square $|u|,|v|<\pi/2$ with Jacobian two. Along $r_m$ the phase is $d_m u+v$, so
 \[
@@ -183,6 +182,9 @@ The oscillator factors cancel, and the independent free spin species give $\lang
 Squaring proves the identity. Choose $m$ so the limiting value is strictly larger than $Aq^{d_m}$; the two limits give a violation at finite large $\beta t$ and $L$. Already at $d_m=3$ the limiting value $4/(9\pi^4)$ exceeds $Aq^3$ for the constants of Theorem~\ref{thm:clust}.
 \end{proof}
 \section{Proof of the instantaneous parity-sector obstruction}\label{app:parity}
+\begin{proposition}[Instantaneous parity-sector obstruction]
+On the four-site ring $C_4$ at $N=4$, the instantaneous electronic operator $-(g^2/2K)\sum_b T_b^2$ has the same minimum energy, $-6g^2/K$, in the fully even sector and in its odd-containing complement. This holds also in the spin-balanced subspace.
+\end{proposition}
 \begin{proof}
 For one spin the square of the hopping operator is diagonal. The mixed-spin term moves both spin species across the bond, preserving parity at each endpoint. Thus $\Sigma_4=\sum_b T_b^2$ preserves $N_\uparrow,N_\downarrow$ and $N_{\rm odd}=\sum_x(n_{x\uparrow}-n_{x\downarrow})^2$. The table gives the exact distinct eigenvalues on all nine sectors, grouped into six classes under spin flip. To obtain each set, form the integer matrix in the occupation basis using the CAR, check that the product of $\Sigma_4-\lambda I$ over the listed roots vanishes on the block, and check that none of the roots can be omitted. The accompanying replay implements these checks, including absence of inter-sector leakage.
 \[
@@ -199,11 +201,12 @@ For one spin the square of the hopping operator is diagonal. The mixed-spin term
 The dimensions sum to $\binom{8}{4}=70$. Both the even block and an odd-containing spin-balanced block attain 12; no block exceeds it. Multiplication by $-g^2/(2K)$ gives the two ground energies. This is a sector comparison for the given instantaneous operator, not a statement about the gap of the full phonon Hamiltonian at finite frequency.
 \end{proof}
 \section{Adjacent-bond commutator calculation}\label{app:commutator}
-For adjacent bonds, the CAR give
+For adjacent bonds $b=\{x,y\}$ and $b'=\{y,z\}$, the canonical anticommutation relations (CAR) give
 \[
 [T_{\{x,y\}},T_{\{y,z\}}]=\sum_\sigma(c_{x\sigma}^\dagger c_{z\sigma}-c_{z\sigma}^\dagger c_{x\sigma}).
 \]
 The two spin contributions have joint extremal eigenvectors after multiplication by $i$, so the commutator has norm two.
+In the bond shift generator $-i(g/K)\sum_b P_b T_b$, this commutator produces cross-bond terms. In the free oscillator thermal state, the root-mean-square factor $(|g|/K)\sqrt{\langle P_b^2\rangle_{\rm ph}}$ equals $[g^2\coth(\beta\Omega/2)/(2K\Omega)]^{1/2}$ and grows without bound as $\Omega\downarrow0$ at fixed $g\ne0,K,\beta$.
 \begin{thebibliography}{1}\small
 \bibitem{rensssh} D. Rens, \emph{An explicit pair bound for the attractive Hubbard model with bond SSH coupling}, preprint (2026), \href{https://doi.org/10.5281/zenodo.24406987}{doi:10.5281/zenodo.24406987}.
 \end{thebibliography}

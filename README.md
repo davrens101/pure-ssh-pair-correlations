@@ -1,3 +1,7 @@
+Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/pure-ssh-pair-correlations; archived copy with full history. Licence unchanged.
+
+Zenodo: <https://doi.org/10.5281/zenodo.24694280>
+
 # Pair-correlation decay and a zero-temperature obstruction in the pure bond-SSH model
 
 [Davis Rens](https://github.com/davrens101)  

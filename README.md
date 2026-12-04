@@ -1,10 +1,11 @@
-Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
-
-README.md and CITATION.cff were edited after release and are excluded from this check.
-
-Zenodo: <https://doi.org/10.5281/zenodo.24694280>
-
 # Pair-correlation decay and a zero-temperature obstruction in the pure bond-SSH model
+
+Replay the finite checks for pair-correlation decay and a zero-temperature obstruction in the pure bond-SSH model.
+
+**Preprint, sole author: Davis Rens.**
+
+Quick check (see dependencies below): `python -B replay/replay.py`.
+
 
 [Davis Rens](https://github.com/davrens101)  
 SuperMatics (acquired 2026)  
@@ -71,3 +72,5 @@ cp ../build/main.pdf main.pdf
 The manuscript is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) through the paper record. The replay code and repository documentation use Apache-2.0.
 
 AI agents generated the proofs, code and drafts under D. Rens' direction, and separate AI agents performed the independent reviews. This preprint has not been peer reviewed.
+
+AI agents drafted code, proofs and manuscripts under my review; disclosed in each paper.

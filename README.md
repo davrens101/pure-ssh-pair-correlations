@@ -1,6 +1,6 @@
 Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
 
-README.md was edited after release and is excluded from this check.
+README.md and CITATION.cff were edited after release and are excluded from this check.
 
 Zenodo: <https://doi.org/10.5281/zenodo.24694280>
 
@@ -54,7 +54,7 @@ python -m pip install mpmath numpy scipy
 python -B replay/replay.py
 python -B replay/replay.py --all-mutants
 python -B replay/ed_check.py
-grep -vE ' [*]?(\./)?README\.md MANIFEST.sha256 | sha256sum -c -
+grep -vE ' [*]?(\./)?(README\.md|CITATION\.cff)$' MANIFEST.sha256 | sha256sum -c -
 ```
 
 Rebuild the manuscript with Tectonic 0.17.0. Reproducible builds use the pinned epoch `1795996800` (2026-11-30 00:00 UTC). The release PDF has 8 pages (152,670 bytes; SHA-256 `a30bf958c450fe2e26f271b7381199bfb5c348786cbb55f7e8209e0e40ce6b5f`).

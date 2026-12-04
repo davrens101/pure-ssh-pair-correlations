@@ -1,16 +1,18 @@
-Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/pure-ssh-pair-correlations; archived copy with full history. Licence unchanged.
+Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
+
+README.md was edited after release and is excluded from this check.
 
 Zenodo: <https://doi.org/10.5281/zenodo.24694280>
 
 # Pair-correlation decay and a zero-temperature obstruction in the pure bond-SSH model
 
 [Davis Rens](https://github.com/davrens101)  
-SuperMatics Inc.  
+SuperMatics (acquired 2026)  
 [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)  
 Version 1.0.0
 
 Paper DOI: [10.5281/zenodo.24694280](https://doi.org/10.5281/zenodo.24694280). Supplement DOI: [10.5281/zenodo.24694281](https://doi.org/10.5281/zenodo.24694281).  
-Source repository: https://github.com/SuperMatics-Inc/pure-ssh-pair-correlations
+Source repository: https://github.com/davrens101/pure-ssh-pair-correlations
 
 ## Plain-language summary
 
@@ -52,7 +54,7 @@ python -m pip install mpmath numpy scipy
 python -B replay/replay.py
 python -B replay/replay.py --all-mutants
 python -B replay/ed_check.py
-sha256sum -c MANIFEST.sha256
+grep -vE ' [*]?(\./)?README\.md MANIFEST.sha256 | sha256sum -c -
 ```
 
 Rebuild the manuscript with Tectonic 0.17.0. Reproducible builds use the pinned epoch `1795996800` (2026-11-30 00:00 UTC). The release PDF has 8 pages (152,670 bytes; SHA-256 `a30bf958c450fe2e26f271b7381199bfb5c348786cbb55f7e8209e0e40ce6b5f`).

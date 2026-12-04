@@ -7,19 +7,19 @@ license: Apache-2.0
 authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: "https://orcid.org/0000-0001-5839-5197"
     website: "https://github.com/davrens101"
     email: "davisrens@gmail.com"
 doi: "10.5281/zenodo.24694281"
-repository-code: "https://github.com/SuperMatics-Inc/pure-ssh-pair-correlations"
+repository-code: "https://github.com/davrens101/pure-ssh-pair-correlations"
 preferred-citation:
   type: article
   title: "Pair-correlation decay and a zero-temperature obstruction in the pure bond-SSH model"
   authors:
     - family-names: Rens
       given-names: Davis
-      affiliation: SuperMatics Inc.
+      affiliation: SuperMatics (acquired 2026)
       orcid: "https://orcid.org/0000-0001-5839-5197"
       website: "https://github.com/davrens101"
       email: "davisrens@gmail.com"
